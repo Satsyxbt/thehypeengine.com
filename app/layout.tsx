@@ -10,6 +10,7 @@ const geistSans = Host_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thehypeengine.com"),
   title: "Amplify HYPE’s upside",
   description: "Amplify HYPE's upside",
   icons: {
