@@ -1,19 +1,12 @@
-"use client";
-
-import { useState } from "react";
-
 export function GetButton() {
-  const [hovered, setHovered] = useState(false);
-
   return (
     <>
       <div className="absolute w-[1px] h-[250px] bg-[#2D3231] right-[730px] transform translate-x-1/2 bottom-0 z-8"></div>
 
-      <button
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onTouchStart={() => setHovered(true)}
-        onTouchEnd={() => setHovered(false)}
+      <a
+        href="https://app.usenest.xyz/lock/create"
+        target="_blank"
+        rel="noopener noreferrer"
         className="
           absolute text-black
           hover:opacity-70 transition-opacity active:opacity-50
@@ -21,30 +14,10 @@ export function GetButton() {
           text-[16px] font-semibold leading-[100%] tracking-[-0.48px]
           px-[16px] lg:px-6 bottom-[8px] right-1/2 max-lg:translate-x-1/2 lg:right-[10px]
           w-[97%] lg:w-[704px] h-[48px]
-          flex flex-row justify-between items-center bg-[#9CE0DA] 
+          flex flex-row justify-between items-center bg-[#9CE0DA]
         "
       >
-        <div className="relative w-full h-full">
-          <p
-            className={`
-              absolute transition-opacity duration-300
-              left-0 top-1/2 transform -translate-y-1/2
-              ${hovered ? "opacity-0" : "opacity-100"}
-            `}
-          >
-            Get MEGAHYPE
-          </p>
-
-          <p
-            className={`
-            absolute transition-opacity duration-300
-              left-0 top-1/2 transform -translate-y-1/2
-              ${hovered ? "opacity-100" : "opacity-0"}
-            `}
-          >
-            Coming Soon
-          </p>
-        </div>
+        <span>Get HYPE</span>
 
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +41,7 @@ export function GetButton() {
             strokeLinejoin="round"
           />
         </svg>
-      </button>
+      </a>
     </>
   );
 }
