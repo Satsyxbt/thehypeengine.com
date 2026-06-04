@@ -28,6 +28,9 @@ function Stick({
   const direction = isRightBottom ? "flex-col-reverse" : "flex-col";
   const align = isRightTop || isRightBottom ? "items-start " : "items-start";
   const gap = isRightTop || isRightBottom ? "gap-2" : "";
+  // Right-side steps anchor their description to the right so the text grows
+  // leftward (toward the screen center) instead of off the edge / into the icons.
+  const descAnchor = isRightTop || isRightBottom ? "right-0 text-right" : "left-0 text-left";
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
@@ -48,7 +51,7 @@ function Stick({
             height="73"
             viewBox="0 0 191 73"
             fill="none"
-            className="block max-[500px]:hidden"
+            className="hidden min-[960px]:block"
           >
             <g opacity="0.4">
               <circle
@@ -68,7 +71,7 @@ function Stick({
             height="28"
             viewBox="0 0 64 28"
             fill="none"
-            className="hidden max-[500px]:block"
+            className="block min-[960px]:hidden"
           >
             <g opacity="0.4">
               <circle
@@ -94,7 +97,7 @@ function Stick({
             height="88"
             viewBox="0 0 225 88"
             fill="none"
-            className="block max-[500px]:hidden"
+            className="hidden min-[960px]:block"
           >
             <g opacity="0.4">
               <circle
@@ -114,7 +117,7 @@ function Stick({
             height="28"
             viewBox="0 0 61 28"
             fill="none"
-            className="hidden max-[500px]:block"
+            className="block min-[960px]:hidden"
           >
             <g opacity="0.4">
               <circle
@@ -196,7 +199,7 @@ function Stick({
         <h4 className="text-white font-['Host_Grotesk'] text-[12px] font-medium leading-[100%] tracking-[0.36px] uppercase">
           {label}
         </h4>
-        <p className="absolute left-0 top-full mt-[2px] w-[100px] lg:w-[140px] text-white/80 font-['Host_Grotesk'] text-[12px] font-medium leading-[100%] tracking-[0.36px] uppercase opacity-0 pointer-events-none transition-opacity duration-300 lg:group-hover:opacity-70 max-lg:group-focus:opacity-70">
+        <p className={`absolute ${descAnchor} top-full mt-[6px] w-[200px] lg:w-[240px] max-w-[44vw] text-white/80 font-['Host_Grotesk'] text-[12px] font-medium leading-[135%] tracking-[0.36px] uppercase opacity-0 pointer-events-none transition-opacity duration-300 lg:group-hover:opacity-70 max-lg:group-focus:opacity-70`}>
           {description}
         </p>
       </div>
@@ -492,14 +495,15 @@ export function Sticks() {
         playsInline
         style={{ display: "block" }}
       >
-        <source
-          src={
-            isMobile
-              ? "/video/AppearForMobile_fixed.mp4"
-              : "/background/Appear For Pc.webm"
-          }
-          type="video/mp4"
-        />
+        {isMobile ? (
+          <source src="/video/AppearForMobile_fixed.mp4" type="video/mp4" />
+        ) : (
+          <>
+            {/* AV1/WebM for Chromium browsers; H.264/MP4 fallback for Safari (no AV1 support) */}
+            <source src="/background/Appear For Pc.webm" type="video/webm" />
+            <source src="/background/AppearForPc.mp4" type="video/mp4" />
+          </>
+        )}
       </video>
 
       <video
@@ -510,14 +514,15 @@ export function Sticks() {
         loop
         style={{ display: "none" }}
       >
-        <source
-          type="video/mp4"
-          src={
-            isMobile
-              ? "/video/LoopForMobile_fixed.mp4"
-              : "/background/Loop For Pc.webm"
-          }
-        />
+        {isMobile ? (
+          <source src="/video/LoopForMobile_fixed.mp4" type="video/mp4" />
+        ) : (
+          <>
+            {/* AV1/WebM for Chromium browsers; H.264/MP4 fallback for Safari (no AV1 support) */}
+            <source src="/background/Loop For Pc.webm" type="video/webm" />
+            <source src="/background/LoopForPc.mp4" type="video/mp4" />
+          </>
+        )}
       </video>
 
       {videoRect.width > 0 && (
@@ -533,7 +538,7 @@ export function Sticks() {
           <div className="relative w-full h-full">
             <Stick
               label="Step 1"
-              description="nest fees fuel the Engine"
+              description="The HYPE Engine holds a bNEST NFT"
               videoX={step1X}
               videoY={step1Y}
               variant="left"
@@ -542,7 +547,7 @@ export function Sticks() {
             />
             <Stick
               label="Step 2"
-              description="HYPE becomes leveraged MEGAHYPE"
+              description="Nest fees fuel the Engine"
               videoX={step2X}
               videoY={step2Y}
               variant="rightTop"
@@ -551,7 +556,7 @@ export function Sticks() {
             />
             <Stick
               label="Step 3"
-              description="Max HYPE's upside with Vaults"
+              description="HYPE gets distributed every week to new HYPE Engine Vault veNEST lockers through the HYPE Spring"
               videoX={step3X}
               videoY={step3Y}
               variant="rightBottom"
